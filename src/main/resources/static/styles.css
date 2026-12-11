@@ -1,0 +1,68 @@
+:root {
+  --ink: #1f2933; --muted: #6b7785; --line: #e4e7eb; --bg: #f5f3ef; --card: #fff;
+  --local: #1f6f5c; --local-bg: #e3f3ee; --ext: #8a4b0f; --ext-bg: #fbeedd;
+  --danger: #b42318; --radius: 12px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+a { color: inherit; }
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;
+  padding: .9rem 2rem; background: #22313f; color: #fff; }
+.brand { font-weight: 700; font-size: 1.2rem; }
+.brand .id { opacity: .65; font-weight: 500; }
+nav a { margin-left: 1.2rem; text-decoration: none; opacity: .85; }
+nav a:hover { opacity: 1; text-decoration: underline; }
+main { max-width: 1150px; margin: 1.5rem auto; padding: 0 1rem; display: grid; gap: 1.5rem; }
+.card { background: var(--card); border-radius: var(--radius); padding: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,.06);
+  border-top: 5px solid var(--local); }
+.card.external { border-top-color: var(--ext); }
+.section-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; }
+h1 { margin: 0 0 .25rem; font-size: 1.45rem; }
+.hint { margin: 0 0 1rem; color: var(--muted); font-size: .9rem; }
+.badge { font-size: .7rem; font-weight: 700; letter-spacing: .05em; padding: .15rem .5rem; border-radius: 999px; margin-right: .35rem; }
+.badge.local { background: var(--local-bg); color: var(--local); }
+.badge.external { background: var(--ext-bg); color: var(--ext); }
+input { font: inherit; padding: .5rem .65rem; border: 1px solid var(--line); border-radius: 8px; width: 100%; }
+input:focus { outline: 2px solid #9fc5bb; border-color: transparent; }
+#search { max-width: 260px; }
+.book-form { display: grid; grid-template-columns: repeat(6, 1fr); gap: .75rem; align-items: end;
+  background: #fafaf8; border: 1px solid var(--line); border-radius: 10px; padding: 1rem; margin-bottom: 1rem; }
+.field { grid-column: span 2; display: grid; gap: .25rem; }
+.field.wide { grid-column: span 2; }
+.field.small { grid-column: span 1; }
+label { font-size: .8rem; color: var(--muted); }
+.actions { grid-column: span 6; display: flex; gap: .5rem; }
+.errors { grid-column: span 6; color: var(--danger); font-size: .9rem; }
+button { font: inherit; border-radius: 8px; padding: .45rem .9rem; cursor: pointer; border: 1px solid transparent; }
+button.primary { background: var(--local); color: #fff; }
+button.ghost { background: transparent; border-color: var(--line); }
+button.danger { background: transparent; color: var(--danger); border-color: #f2c9c5; }
+button:hover { filter: brightness(.95); }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: .65rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: .8rem; color: var(--muted); font-weight: 600; }
+.num { text-align: right; white-space: nowrap; }
+.row-actions { white-space: nowrap; text-align: right; }
+.row-actions button { padding: .3rem .6rem; margin-left: .25rem; }
+.muted { color: var(--muted); }
+.small { font-size: .85rem; }
+.out { color: var(--danger); font-size: .85rem; }
+.status { padding: .6rem .8rem; border-radius: 8px; background: #f1f3f5; margin-bottom: 1rem; font-size: .9rem; }
+.status.ok { background: var(--local-bg); color: var(--local); }
+.status.warn { background: #fdecea; color: var(--danger); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1rem; }
+.product { border: 1px solid var(--line); border-left: 4px solid var(--ext); border-radius: 10px; padding: 1rem; background: #fffdfa; }
+.product.stale { opacity: .6; }
+.product h3 { margin: .2rem 0 .3rem; font-size: 1.05rem; }
+.supplier { font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; color: var(--ext); font-weight: 700; }
+.meta { display: flex; justify-content: space-between; align-items: center; margin-top: .5rem; }
+.price { font-weight: 700; }
+.tag { display: inline-block; margin-top: .5rem; font-size: .75rem; background: var(--ext-bg); color: var(--ext); padding: .1rem .5rem; border-radius: 999px; }
+footer { text-align: center; color: var(--muted); font-size: .8rem; padding: 1rem 0 2rem; }
+@media (max-width: 700px) {
+  .book-form { grid-template-columns: 1fr 1fr; }
+  .field, .field.wide { grid-column: span 2; }
+  .field.small { grid-column: span 1; }
+  .actions, .errors { grid-column: span 2; }
+}
