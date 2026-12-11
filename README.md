@@ -234,7 +234,7 @@ The partner is simulated by a small JDK `HttpServer` inside the test, so the tes
 ## Deployment (Render + Supabase)
 
 - **Render** web service (free), runtime **Docker** ([Dockerfile](Dockerfile)), region Frankfurt,
-  health check `/actuator/health`, auto-deploy on every push to `main`.
+  health check `/actuator/health`. Connected as a public Git repository, so a new commit is deployed with *Manual Deploy → Deploy latest commit*.
 - **Database:** Supabase PostgreSQL, our own schema `bookshop` (session pooler URL with `currentSchema=bookshop`).
   Flyway creates the table and demo data on the first start.
 - Environment variables as in the table above; the password exists only in Render's settings.
