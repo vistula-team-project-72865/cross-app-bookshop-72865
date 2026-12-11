@@ -1,0 +1,28 @@
+name: Screenshots
+
+# Manually triggered: takes screenshots of the live app and commits them to docs/screenshots
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  screenshots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright@1 && npx playwright install --with-deps chromium
+      - run: node .github/screenshots/take.mjs
+        env:
+          APP_URL: https://cross-app-bookshop-72865.onrender.com
+      - name: Commit screenshots
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/screenshots
+          git diff --cached --quiet || git commit -m "Update screenshots of the live application"
+          git push
