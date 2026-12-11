@@ -241,7 +241,16 @@ The partner is simulated by a small JDK `HttpServer` inside the test, so the tes
 
 ## Screenshots
 
-**TODO – screenshots of the running application (local + external data).**
+Taken from the live application by the [Screenshots workflow](.github/workflows/screenshots.yml) (Playwright).
+
+| | |
+|---|---|
+| Whole page – **local** books (green) and **external** supplier products (orange) | ![Full page](docs/screenshots/01-full-page.png) |
+| Our books – CRUD on our own database | ![Our books](docs/screenshots/02-our-books.png) |
+| External supplier products – fetched from the partner's API | ![External](docs/screenshots/03-external-supplier-products.png) |
+| Validation error from the API shown in the form | ![Validation](docs/screenshots/04-validation-error.png) |
+| `GET /api/products` – our public API for the partner | ![API products](docs/screenshots/05-api-products.png) |
+| `GET /api/external-products` – partner data with status | ![API external](docs/screenshots/06-api-external-products.png) |
 
 ## Partner
 
